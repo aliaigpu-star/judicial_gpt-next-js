@@ -658,7 +658,8 @@ const proxyToAgent = (targetBaseUrl) => {
                 responseType: 'stream',
                 headers: {
                     'Content-Type': contentType,
-                    'Accept': req.headers['accept'] || 'application/json, text/event-stream'
+                    'Accept': req.headers['accept'] || 'application/json, text/event-stream',
+                    'ngrok-skip-browser-warning': 'true'
                 },
                 validateStatus: () => true // Forward all status codes
             });

@@ -67,14 +67,14 @@ function getActionColor(action: string): string {
 export default function ActivityTimeline({ events, loading }: ActivityTimelineProps) {
     if (loading) {
         return (
-            <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+            <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none">
                 <div className="space-y-4">
                     {[1, 2, 3, 4, 5].map((i) => (
                         <div key={i} className="flex gap-4">
-                            <div className="w-10 h-10 bg-gray-800/50 rounded-full animate-pulse" />
+                            <div className="w-10 h-10 bg-gray-200 dark:bg-gray-800/50 rounded-full animate-pulse" />
                             <div className="flex-1 space-y-2">
-                                <div className="h-4 bg-gray-800/50 rounded animate-pulse w-3/4" />
-                                <div className="h-3 bg-gray-800/30 rounded animate-pulse w-1/2" />
+                                <div className="h-4 bg-gray-200 dark:bg-gray-800/50 rounded animate-pulse w-3/4" />
+                                <div className="h-3 bg-gray-100 dark:bg-gray-800/30 rounded animate-pulse w-1/2" />
                             </div>
                         </div>
                     ))}
@@ -85,25 +85,25 @@ export default function ActivityTimeline({ events, loading }: ActivityTimelinePr
 
     if (events.length === 0) {
         return (
-            <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-12 text-center">
-                <Activity className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-                <p className="text-gray-400 font-medium">No activity to display</p>
+            <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-12 text-center shadow-sm dark:shadow-none">
+                <Activity className="h-12 w-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" />
+                <p className="text-gray-600 dark:text-gray-400 font-medium">No activity to display</p>
             </div>
         );
     }
 
     return (
-        <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6">
+        <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none">
             <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-[#00a859]/10 rounded-lg">
                     <Clock className="h-5 w-5 text-[#00a859]" />
                 </div>
-                <h3 className="text-lg font-semibold text-white">Activity Timeline</h3>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Activity Timeline</h3>
             </div>
 
             <div className="relative">
                 {/* Timeline line */}
-                <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-gray-800" />
+                <div className="absolute left-5 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-800" />
 
                 <div className="space-y-6">
                     {events.map((event, index) => {

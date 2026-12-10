@@ -5,7 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import { motion } from 'framer-motion';
-import { Shield, Loader2, Menu, X } from 'lucide-react';
+import { Shield, Loader2, Menu, X, PanelLeft } from 'lucide-react';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import BrandLogo from '@/components/ui/BrandLogo';
 
@@ -19,6 +19,7 @@ export default function AdminLayout({
     const pathname = usePathname();
     const [authorized, setAuthorized] = useState(false);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
 
     // Keyboard shortcuts
     useKeyboardShortcuts([
@@ -115,14 +116,36 @@ export default function AdminLayout({
             )}
 
             {/* Sidebar */}
-            <div className={`fixed lg:static inset-y-0 left-0 z-50 w-64 shrink-0 transition-transform duration-300 ${
-                sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-            }`}>
-                <AdminSidebar user={user} onLogout={handleLogout} onClose={() => setSidebarOpen(false)} />
+            <div className={`fixed lg:static inset-y-0 left-0 z-50 transition-all duration-300 overflow-hidden shrink-0 ${
+                sidebarOpen ? 'translate-x-0 w-64' : '-translate-x-full w-64 lg:translate-x-0'
+            } ${desktopSidebarOpen ? 'lg:w-64' : 'lg:w-0 lg:border-none'}`}>
+                <AdminSidebar
+                    user={user}
+                    onLogout={handleLogout}
+                    onClose={() => {
+                        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+                            setDesktopSidebarOpen(false);
+                        } else {
+                            setSidebarOpen(false);
+                        }
+                    }}
+                />
             </div>
 
             {/* Main Content */}
-            <main className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden">
+            <main className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden relative">
+                {/* Desktop Re-open Sidebar Button when collapsed */}
+                {!desktopSidebarOpen && (
+                    <button
+                        type="button"
+                        onClick={() => setDesktopSidebarOpen(true)}
+                        className="hidden lg:flex items-center gap-2 fixed top-4 left-4 z-30 p-2 rounded-xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 shadow-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                        title="Open sidebar"
+                        aria-label="Open sidebar"
+                    >
+                        <PanelLeft className="w-5 h-5" />
+                    </button>
+                )}
                 {/* Mobile Header */}
                 <div className="lg:hidden sticky top-0 z-30 bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center justify-between transition-colors">
                     <button

@@ -44,10 +44,10 @@ export default function SystemStatus({ status, loading }: SystemStatusProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.3 }}
-            className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6"
+            className="bg-white dark:bg-gray-900/50 backdrop-blur-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none"
         >
             <div className="flex items-center justify-between mb-6">
-                <h2 className="text-lg font-bold text-white">System Status</h2>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white">System Status</h2>
                 <div className="flex items-center gap-2">
                     {loading ? (
                         <Loader2 className="h-4 w-4 text-gray-400 animate-spin" />
@@ -70,14 +70,14 @@ export default function SystemStatus({ status, loading }: SystemStatusProps) {
                 {checks.map((check) => (
                     <div
                         key={check.name}
-                        className="flex items-center justify-between p-3 bg-gray-800/50 rounded-xl"
+                        className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl"
                     >
                         <div className="flex items-center gap-3">
                             <check.icon className={`h-4 w-4 ${
-                                check.color === 'blue' ? 'text-blue-400' :
-                                check.color === 'purple' ? 'text-purple-400' : 'text-[#00a859]'
+                                check.color === 'blue' ? 'text-blue-500 dark:text-blue-400' :
+                                check.color === 'purple' ? 'text-purple-500 dark:text-purple-400' : 'text-[#00a859]'
                             }`} />
-                            <span className="text-gray-300 text-sm font-medium">{check.name}</span>
+                            <span className="text-gray-700 dark:text-gray-300 text-sm font-medium">{check.name}</span>
                         </div>
                         {loading ? (
                             <Loader2 className="h-4 w-4 text-gray-500 animate-spin" />

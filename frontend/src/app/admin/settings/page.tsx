@@ -35,15 +35,15 @@ function SettingsSection({ title, description, icon: Icon, children, delay = 0 }
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay }}
-            className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6"
+            className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none"
         >
             <div className="flex items-start gap-4 mb-6">
                 <div className="p-3 bg-[#00a859]/10 rounded-xl">
                     <Icon className="h-6 w-6 text-[#00a859]" />
                 </div>
                 <div>
-                    <h3 className="text-lg font-semibold text-white">{title}</h3>
-                    <p className="text-gray-400 text-sm mt-1">{description}</p>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">{description}</p>
                 </div>
             </div>
             {children}
@@ -61,15 +61,15 @@ interface ToggleSettingProps {
 
 function ToggleSetting({ label, description, enabled, onChange, disabled }: ToggleSettingProps) {
     return (
-        <div className="flex items-center justify-between py-4 border-b border-gray-800 last:border-0">
+        <div className="flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-800 last:border-0">
             <div>
-                <p className="text-white font-medium">{label}</p>
+                <p className="text-gray-900 dark:text-white font-medium">{label}</p>
                 <p className="text-gray-500 text-sm">{description}</p>
             </div>
             <button
                 onClick={() => onChange(!enabled)}
                 disabled={disabled}
-                className={`relative w-12 h-6 rounded-full transition-colors ${enabled ? 'bg-[#00a859]' : 'bg-gray-700'
+                className={`relative w-12 h-6 rounded-full transition-colors ${enabled ? 'bg-[#00a859]' : 'bg-gray-300 dark:bg-gray-700'
                     } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
             >
                 <div
@@ -221,14 +221,14 @@ export default function SettingsPage() {
     };
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             {/* Header */}
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
                     <motion.h1
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-2xl font-bold text-white"
+                        className="text-2xl font-bold text-gray-900 dark:text-white"
                     >
                         Settings
                     </motion.h1>
@@ -236,7 +236,7 @@ export default function SettingsPage() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-gray-400 mt-1"
+                        className="text-gray-500 dark:text-gray-400 mt-1"
                     >
                         Configure system settings and preferences
                     </motion.p>
@@ -280,38 +280,38 @@ export default function SettingsPage() {
                     delay={0}
                 >
                     <div className="space-y-3">
-                        <div className="flex items-center justify-between p-4 bg-gray-800/50 rounded-xl">
+                        <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                             <div className="flex items-center gap-3">
-                                <Database className="h-5 w-5 text-blue-400" />
-                                <span className="text-white">Database</span>
+                                <Database className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                                <span className="text-gray-900 dark:text-white">Database</span>
                             </div>
                             <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm ${systemStatus?.checks.database
                                 ? 'bg-[#00a859]/10 text-[#00a859]'
-                                : 'bg-red-500/10 text-red-400'
+                                : 'bg-red-500/10 text-red-600 dark:text-red-400'
                                 }`}>
-                                <span className={`w-2 h-2 rounded-full ${systemStatus?.checks.database ? 'bg-[#00a859]' : 'bg-red-400'
+                                <span className={`w-2 h-2 rounded-full ${systemStatus?.checks.database ? 'bg-[#00a859]' : 'bg-red-500 dark:bg-red-400'
                                     }`} />
                                 {systemStatus?.checks.database ? 'Connected' : 'Disconnected'}
                             </div>
                         </div>
-                        <div className="flex items-center justify-between p-4 bg-gray-800/50 rounded-xl">
+                        <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                             <div className="flex items-center gap-3">
-                                <Globe className="h-5 w-5 text-purple-400" />
-                                <span className="text-white">API Server</span>
+                                <Globe className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                                <span className="text-gray-900 dark:text-white">API Server</span>
                             </div>
                             <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm ${systemStatus?.checks.api
                                 ? 'bg-[#00a859]/10 text-[#00a859]'
-                                : 'bg-red-500/10 text-red-400'
+                                : 'bg-red-500/10 text-red-600 dark:text-red-400'
                                 }`}>
-                                <span className={`w-2 h-2 rounded-full ${systemStatus?.checks.api ? 'bg-[#00a859]' : 'bg-red-400'
+                                <span className={`w-2 h-2 rounded-full ${systemStatus?.checks.api ? 'bg-[#00a859]' : 'bg-red-500 dark:bg-red-400'
                                     }`} />
                                 {systemStatus?.checks.api ? 'Running' : 'Offline'}
                             </div>
                         </div>
-                        <div className="flex items-center justify-between p-4 bg-gray-800/50 rounded-xl">
+                        <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                             <div className="flex items-center gap-3">
-                                <Key className="h-5 w-5 text-orange-400" />
-                                <span className="text-white">AI Service</span>
+                                <Key className="h-5 w-5 text-orange-500 dark:text-orange-400" />
+                                <span className="text-gray-900 dark:text-white">AI Service</span>
                             </div>
                             <div className="flex items-center gap-2 px-3 py-1 rounded-full text-sm bg-[#00a859]/10 text-[#00a859]">
                                 <span className="w-2 h-2 rounded-full bg-[#00a859]" />
@@ -417,7 +417,7 @@ export default function SettingsPage() {
                             Export All Data
                         </button>
                         <button
-                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-xl transition-all"
+                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl transition-all"
                         >
                             <Upload className="h-4 w-4" />
                             Import Data

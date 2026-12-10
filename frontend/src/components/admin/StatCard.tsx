@@ -55,16 +55,16 @@ export default function StatCard({ icon: Icon, title, value, trend, color, delay
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay }}
-            className="relative overflow-hidden rounded-2xl border border-gray-800 bg-[#0a0a0a] p-5 transition-colors hover:border-gray-700"
+            className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a] p-5 transition-colors hover:border-gray-300 dark:hover:border-gray-700 shadow-sm dark:shadow-none"
         >
             <div className={`pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full ${colors.bg} blur-2xl`} />
             <div className="relative flex items-center justify-between">
-                <p className="text-sm font-medium text-gray-400">{title}</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{title}</p>
                 <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${colors.bg} border ${colors.border}`}>
                     <Icon className={`h-[18px] w-[18px] ${colors.icon}`} />
                 </div>
             </div>
-            <h3 className="relative mt-3 text-3xl font-bold tracking-tight text-white">
+            <h3 className="relative mt-3 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
                 {typeof value === 'number' ? value.toLocaleString() : value}
             </h3>
             {trend && (

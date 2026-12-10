@@ -19,7 +19,9 @@ import {
     Download,
     FileJson,
     List,
-    GitBranch
+    GitBranch,
+    ChevronLeft,
+    ChevronRight
 } from 'lucide-react';
 import { adminApi } from '@/lib/adminApi';
 import { exportToCSV, exportToJSON } from '@/utils/export';
@@ -197,6 +199,19 @@ export default function LogsPage() {
         }
     };
 
+    const ITEMS_PER_PAGE = 25;
+    const [currentPage, setCurrentPage] = useState(1);
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [logType, searchQuery, actionFilter, statusFilter]);
+
+    const activeLogsLength = logType === 'activity' ? filteredActivityLogs.length : filteredApiRequestLogs.length;
+    const totalPages = Math.max(1, Math.ceil(activeLogsLength / ITEMS_PER_PAGE));
+    const safePage = Math.min(currentPage, totalPages);
+    const paginatedActivityLogs = filteredActivityLogs.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
+    const paginatedApiRequestLogs = filteredApiRequestLogs.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
+
     const getStatusColor = (status: string) => {
         switch (status) {
             case 'success':
@@ -226,7 +241,7 @@ export default function LogsPage() {
                     <motion.h1
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-2xl font-bold text-white"
+                        className="text-2xl font-bold text-gray-900 dark:text-white"
                     >
                         System Logs
                     </motion.h1>
@@ -234,7 +249,7 @@ export default function LogsPage() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-gray-400 mt-1"
+                        className="text-gray-500 dark:text-gray-400 mt-1"
                     >
                         View activity logs and API request logs
                     </motion.p>
@@ -245,10 +260,10 @@ export default function LogsPage() {
                     className="flex items-center gap-2 flex-wrap"
                 >
                     {/* Export buttons */}
-                    <div className="flex items-center gap-2 border-r border-gray-700 pr-2">
+                    <div className="flex items-center gap-2 border-r border-gray-200 dark:border-gray-700 pr-2">
                         <button
                             onClick={handleExportCSV}
-                            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-all text-sm"
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-all text-sm"
                             title="Export as CSV"
                         >
                             <FileText className="h-4 w-4" />
@@ -256,7 +271,7 @@ export default function LogsPage() {
                         </button>
                         <button
                             onClick={handleExportJSON}
-                            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-all text-sm"
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-all text-sm"
                             title="Export as JSON"
                         >
                             <FileJson className="h-4 w-4" />
@@ -266,7 +281,7 @@ export default function LogsPage() {
                     <button
                         onClick={handleRefresh}
                         disabled={refreshing}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-xl transition-all disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl transition-all disabled:opacity-50"
                     >
                         <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
                         <span className="hidden sm:inline">Refresh</span>
@@ -279,14 +294,14 @@ export default function LogsPage() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex gap-2 bg-gray-900/50 border border-gray-800 rounded-xl p-1 flex-1"
+                    className="flex gap-2 bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-1 flex-1 shadow-sm dark:shadow-none"
                 >
                     <button
                         onClick={() => setLogType('activity')}
                         className={`flex-1 px-4 py-2.5 rounded-lg font-medium transition-all ${
                             logType === 'activity'
                                 ? 'bg-[#00a859]/10 text-[#00a859] border border-[#00a859]/30'
-                                : 'text-gray-400 hover:text-gray-200'
+                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                         }`}
                     >
                         <div className="flex items-center justify-center gap-2">
@@ -300,7 +315,7 @@ export default function LogsPage() {
                         className={`flex-1 px-4 py-2.5 rounded-lg font-medium transition-all ${
                             logType === 'api-requests'
                                 ? 'bg-[#00a859]/10 text-[#00a859] border border-[#00a859]/30'
-                                : 'text-gray-400 hover:text-gray-200'
+                                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                         }`}
                     >
                         <div className="flex items-center justify-center gap-2">
@@ -316,14 +331,14 @@ export default function LogsPage() {
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex gap-2 bg-gray-900/50 border border-gray-800 rounded-xl p-1"
+                        className="flex gap-2 bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-1 shadow-sm dark:shadow-none"
                     >
                         <button
                             onClick={() => setViewMode('table')}
                             className={`px-4 py-2.5 rounded-lg font-medium transition-all ${
                                 viewMode === 'table'
-                                    ? 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
-                                    : 'text-gray-400 hover:text-gray-200'
+                                    ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30'
+                                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                             }`}
                             title="Table View"
                         >
@@ -333,8 +348,8 @@ export default function LogsPage() {
                             onClick={() => setViewMode('timeline')}
                             className={`px-4 py-2.5 rounded-lg font-medium transition-all ${
                                 viewMode === 'timeline'
-                                    ? 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
-                                    : 'text-gray-400 hover:text-gray-200'
+                                    ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30'
+                                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                             }`}
                             title="Timeline View"
                         >
@@ -362,7 +377,7 @@ export default function LogsPage() {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-gray-900/50 border border-gray-800 rounded-2xl p-4 mb-6"
+                className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 mb-6 shadow-sm dark:shadow-none"
             >
                 <div className="flex flex-wrap items-center gap-4">
                     {/* Search */}
@@ -374,7 +389,7 @@ export default function LogsPage() {
                                 placeholder="Search logs..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-11 pr-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 transition-all"
+                                className="w-full pl-11 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 transition-all"
                             />
                         </div>
                     </div>
@@ -386,7 +401,7 @@ export default function LogsPage() {
                             <select
                                 value={actionFilter}
                                 onChange={(e) => setActionFilter(e.target.value)}
-                                className="px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
+                                className="px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
                             >
                                 <option value="all">All Actions</option>
                                 <option value="user_login">User Login</option>
@@ -406,7 +421,7 @@ export default function LogsPage() {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
+                            className="px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
                         >
                             <option value="all">All Status</option>
                             <option value="success">Success</option>
@@ -423,7 +438,7 @@ export default function LogsPage() {
                                 setActionFilter('all');
                                 setStatusFilter('all');
                             }}
-                            className="px-4 py-2.5 text-gray-400 hover:text-gray-300 transition-all"
+                            className="px-4 py-2.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300 transition-all"
                         >
                             Clear filters
                         </button>
@@ -433,8 +448,8 @@ export default function LogsPage() {
                 {/* Results count */}
                 <div className="mt-4 flex items-center gap-2 text-sm">
                     <FileText className="w-4 h-4 text-gray-500" />
-                    <span className="text-gray-400">
-                        Showing <span className="text-white font-medium">
+                    <span className="text-gray-600 dark:text-gray-400">
+                        Showing <span className="text-gray-900 dark:text-white font-medium">
                             {logType === 'activity' ? filteredActivityLogs.length : filteredApiRequestLogs.length}
                         </span> logs
                     </span>
@@ -469,69 +484,69 @@ export default function LogsPage() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden"
+                    className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm dark:shadow-none"
                 >
                     {loading ? (
                         <div className="animate-pulse p-12">
-                            <div className="h-12 bg-gray-800/50 mb-4" />
+                            <div className="h-12 bg-gray-200 dark:bg-gray-800/50 mb-4" />
                             {[1, 2, 3, 4, 5].map((i) => (
-                                <div key={i} className="h-16 bg-gray-800/30 mb-2" />
+                                <div key={i} className="h-16 bg-gray-100 dark:bg-gray-800/30 mb-2" />
                             ))}
                         </div>
                     ) : filteredActivityLogs.length === 0 ? (
                         <div className="text-center py-12">
-                            <FileText className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-                            <p className="text-gray-400 font-medium">No activity logs found</p>
+                            <FileText className="h-12 w-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" />
+                            <p className="text-gray-600 dark:text-gray-400 font-medium">No activity logs found</p>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-gray-800 bg-gray-800/30">
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Time</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Action</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">User</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">IP Address</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Details</th>
+                                    <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/30">
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Time</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Action</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">User</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">IP Address</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Details</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredActivityLogs.map((log, index) => {
+                                    {paginatedActivityLogs.map((log, index) => {
                                         const ActionIcon = getActionIcon(log.action);
                                         return (
                                             <motion.tr
                                                 key={log.id}
                                                 initial={{ opacity: 0, y: 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
-                                                transition={{ delay: index * 0.03 }}
-                                                className="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors cursor-pointer"
+                                                transition={{ delay: Math.min(index * 0.02, 0.3) }}
+                                                className="border-b border-gray-100 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors cursor-pointer"
                                                 onClick={() => setExpandedLog(expandedLog === `activity-${log.id}` ? null : `activity-${log.id}`)}
                                             >
                                                 <td className="py-4 px-6">
                                                     <div className="flex items-center gap-2">
-                                                        <Clock className="w-4 h-4 text-gray-500" />
-                                                        <span className="text-gray-400 text-sm">{formatRelativeTime(log.timestamp)}</span>
+                                                        <Clock className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                                                        <span className="text-gray-600 dark:text-gray-400 text-sm">{formatRelativeTime(log.timestamp)}</span>
                                                     </div>
                                                 </td>
                                                 <td className="py-4 px-6">
                                                     <div className="flex items-center gap-2">
                                                         <ActionIcon className="w-4 h-4 text-[#00a859]" />
-                                                        <span className="text-white font-medium">{log.action}</span>
+                                                        <span className="text-gray-900 dark:text-white font-medium">{log.action}</span>
                                                     </div>
                                                 </td>
                                                 <td className="py-4 px-6">
                                                     <div className="flex items-center gap-2">
-                                                        <User className="w-4 h-4 text-gray-500" />
-                                                        <span className="text-gray-300 text-sm">
+                                                        <User className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                                                        <span className="text-gray-700 dark:text-gray-300 text-sm">
                                                             {log.userName || log.userEmail || 'System'}
                                                         </span>
                                                     </div>
                                                 </td>
-                                                <td className="py-4 px-6 text-gray-400 text-sm font-mono">
+                                                <td className="py-4 px-6 text-gray-600 dark:text-gray-400 text-sm font-mono">
                                                     {log.ipAddress || 'N/A'}
                                                 </td>
                                                 <td className="py-4 px-6">
-                                                    <span className="text-gray-400 text-sm">
+                                                    <span className="text-gray-600 dark:text-gray-400 text-sm">
                                                         {log.entityType ? `${log.entityType}: ${log.entityId?.slice(0, 8)}...` : 'N/A'}
                                                     </span>
                                                 </td>
@@ -550,69 +565,69 @@ export default function LogsPage() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden"
+                    className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm dark:shadow-none"
                 >
                     {loading ? (
                         <div className="animate-pulse p-12">
-                            <div className="h-12 bg-gray-800/50 mb-4" />
+                            <div className="h-12 bg-gray-200 dark:bg-gray-800/50 mb-4" />
                             {[1, 2, 3, 4, 5].map((i) => (
-                                <div key={i} className="h-16 bg-gray-800/30 mb-2" />
+                                <div key={i} className="h-16 bg-gray-100 dark:bg-gray-800/30 mb-2" />
                             ))}
                         </div>
                     ) : filteredApiRequestLogs.length === 0 ? (
                         <div className="text-center py-12">
-                            <Code className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-                            <p className="text-gray-400 font-medium">No API request logs found</p>
+                            <Code className="h-12 w-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" />
+                            <p className="text-gray-600 dark:text-gray-400 font-medium">No API request logs found</p>
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-gray-800 bg-gray-800/30">
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Time</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Method</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Endpoint</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">User</th>
-                                        <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Status</th>
-                                        <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Response Time</th>
-                                        <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Tokens</th>
-                                        <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">IP</th>
+                                    <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/30">
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Time</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Method</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Endpoint</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">User</th>
+                                        <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Status</th>
+                                        <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Response Time</th>
+                                        <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Tokens</th>
+                                        <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">IP</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredApiRequestLogs.map((log, index) => (
+                                    {paginatedApiRequestLogs.map((log, index) => (
                                         <motion.tr
                                             key={log.id}
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            transition={{ delay: index * 0.03 }}
-                                            className="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors cursor-pointer"
+                                            transition={{ delay: Math.min(index * 0.02, 0.3) }}
+                                            className="border-b border-gray-100 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors cursor-pointer"
                                             onClick={() => setExpandedLog(expandedLog === `api-${log.id}` ? null : `api-${log.id}`)}
                                         >
                                             <td className="py-4 px-6">
                                                 <div className="flex items-center gap-2">
-                                                    <Clock className="w-4 h-4 text-gray-500" />
-                                                    <span className="text-gray-400 text-sm">{formatRelativeTime(log.timestamp)}</span>
+                                                    <Clock className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                                                    <span className="text-gray-600 dark:text-gray-400 text-sm">{formatRelativeTime(log.timestamp)}</span>
                                                 </div>
                                             </td>
                                             <td className="py-4 px-6">
                                                 <span className={`px-2 py-1 rounded text-xs font-mono ${
-                                                    log.method === 'GET' ? 'bg-blue-500/10 text-blue-400' :
+                                                    log.method === 'GET' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' :
                                                     log.method === 'POST' ? 'bg-[#00a859]/10 text-[#00a859]' :
-                                                    log.method === 'PUT' ? 'bg-yellow-500/10 text-yellow-400' :
-                                                    log.method === 'DELETE' ? 'bg-red-500/10 text-red-400' :
-                                                    'bg-gray-500/10 text-gray-400'
+                                                    log.method === 'PUT' ? 'bg-yellow-500/10 text-amber-600 dark:text-yellow-400' :
+                                                    log.method === 'DELETE' ? 'bg-red-500/10 text-red-600 dark:text-red-400' :
+                                                    'bg-gray-500/10 text-gray-600 dark:text-gray-400'
                                                 }`}>
                                                     {log.method || 'N/A'}
                                                 </span>
                                             </td>
                                             <td className="py-4 px-6">
-                                                <span className="text-gray-300 text-sm font-mono truncate max-w-[200px]">
+                                                <span className="text-gray-700 dark:text-gray-300 text-sm font-mono truncate max-w-[200px]">
                                                     {log.endpoint || 'N/A'}
                                                 </span>
                                             </td>
                                             <td className="py-4 px-6">
-                                                <span className="text-gray-300 text-sm">
+                                                <span className="text-gray-700 dark:text-gray-300 text-sm">
                                                     {log.userName || log.userEmail || 'Anonymous'}
                                                 </span>
                                             </td>
@@ -629,16 +644,16 @@ export default function LogsPage() {
                                                 </span>
                                             </td>
                                             <td className="py-4 px-6 text-center">
-                                                <span className="text-gray-400 text-sm">
+                                                <span className="text-gray-600 dark:text-gray-400 text-sm">
                                                     {log.responseTime ? `${log.responseTime}ms` : 'N/A'}
                                                 </span>
                                             </td>
                                             <td className="py-4 px-6 text-center">
-                                                <span className="text-gray-400 text-sm">
+                                                <span className="text-gray-600 dark:text-gray-400 text-sm">
                                                     {log.tokensUsed ? log.tokensUsed.toLocaleString() : 'N/A'}
                                                 </span>
                                             </td>
-                                            <td className="py-4 px-6 text-gray-400 text-sm font-mono">
+                                            <td className="py-4 px-6 text-gray-600 dark:text-gray-400 text-sm font-mono">
                                                 {log.ipAddress || 'N/A'}
                                             </td>
                                         </motion.tr>
@@ -648,6 +663,67 @@ export default function LogsPage() {
                         </div>
                     )}
                 </motion.div>
+            )}
+
+            {/* Pagination */}
+            {!loading && activeLogsLength > 0 && (logType === 'api-requests' || viewMode === 'table') && (
+                <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Showing <span className="font-medium text-gray-900 dark:text-white">{(safePage - 1) * ITEMS_PER_PAGE + 1}</span>–
+                        <span className="font-medium text-gray-900 dark:text-white">{Math.min(safePage * ITEMS_PER_PAGE, activeLogsLength)}</span> of{' '}
+                        <span className="font-medium text-gray-900 dark:text-white">{activeLogsLength}</span> logs
+                    </p>
+                    <div className="flex items-center gap-1 flex-wrap justify-center">
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                            disabled={safePage <= 1}
+                            className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                            aria-label="Previous page"
+                        >
+                            <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        {(() => {
+                            const pages: (number | 'ellipsis')[] = [];
+                            if (totalPages <= 7) {
+                                for (let i = 1; i <= totalPages; i++) pages.push(i);
+                            } else {
+                                pages.push(1);
+                                if (safePage > 3) pages.push('ellipsis');
+                                for (let i = Math.max(2, safePage - 1); i <= Math.min(totalPages - 1, safePage + 1); i++) pages.push(i);
+                                if (safePage < totalPages - 2) pages.push('ellipsis');
+                                pages.push(totalPages);
+                            }
+                            return pages.map((p, idx) =>
+                                p === 'ellipsis' ? (
+                                    <span key={`e-${idx}`} className="px-2 text-xs text-gray-400">…</span>
+                                ) : (
+                                    <button
+                                        key={p}
+                                        type="button"
+                                        onClick={() => setCurrentPage(p)}
+                                        className={`min-w-[32px] h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${
+                                            p === safePage
+                                                ? 'bg-[#00a859] text-white shadow-sm'
+                                                : 'border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                                        }`}
+                                    >
+                                        {p}
+                                    </button>
+                                )
+                            );
+                        })()}
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                            disabled={safePage >= totalPages}
+                            className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                            aria-label="Next page"
+                        >
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
             )}
 
             {/* Expanded Log Details Modal */}

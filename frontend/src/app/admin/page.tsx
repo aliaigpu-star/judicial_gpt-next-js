@@ -78,7 +78,7 @@ export default function AdminDashboard() {
                     <motion.h1
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-2xl font-bold text-white"
+                        className="text-2xl font-bold text-gray-900 dark:text-white"
                     >
                         Dashboard
                     </motion.h1>
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-gray-400 mt-1"
+                        className="text-gray-500 dark:text-gray-400 mt-1"
                     >
                         Overview of your JudicialGPT system
                     </motion.p>
@@ -99,7 +99,7 @@ export default function AdminDashboard() {
                     <button
                         onClick={handleRefresh}
                         disabled={refreshing}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-xl transition-all disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl transition-all disabled:opacity-50"
                     >
                         <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
                         Refresh
@@ -207,11 +207,11 @@ export default function AdminDashboard() {
                 <Link href="/admin/users">
                     <div className="flex items-center gap-4 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl hover:border-blue-500/40 transition-all cursor-pointer group">
                         <div className="p-3 bg-blue-500/20 rounded-lg group-hover:bg-blue-500/30 transition-all">
-                            <UserPlus className="h-5 w-5 text-blue-400" />
+                            <UserPlus className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                         </div>
                         <div>
-                            <h3 className="text-white font-medium">Manage Users</h3>
-                            <p className="text-gray-400 text-sm">View and edit user accounts</p>
+                            <h3 className="text-gray-900 dark:text-white font-medium">Manage Users</h3>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm">View and edit user accounts</p>
                         </div>
                     </div>
                 </Link>
@@ -222,8 +222,8 @@ export default function AdminDashboard() {
                             <MessageSquare className="h-5 w-5 text-[#00a859]" />
                         </div>
                         <div>
-                            <h3 className="text-white font-medium">View Conversations</h3>
-                            <p className="text-gray-400 text-sm">Browse all chat sessions</p>
+                            <h3 className="text-gray-900 dark:text-white font-medium">View Conversations</h3>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm">Browse all chat sessions</p>
                         </div>
                     </div>
                 </Link>
@@ -231,11 +231,11 @@ export default function AdminDashboard() {
                 <Link href="/admin/analytics">
                     <div className="flex items-center gap-4 p-4 bg-purple-500/10 border border-purple-500/20 rounded-xl hover:border-purple-500/40 transition-all cursor-pointer group">
                         <div className="p-3 bg-purple-500/20 rounded-lg group-hover:bg-purple-500/30 transition-all">
-                            <Search className="h-5 w-5 text-purple-400" />
+                            <Search className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                         </div>
                         <div>
-                            <h3 className="text-white font-medium">Analytics</h3>
-                            <p className="text-gray-400 text-sm">View detailed statistics</p>
+                            <h3 className="text-gray-900 dark:text-white font-medium">Analytics</h3>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm">View detailed statistics</p>
                         </div>
                     </div>
                 </Link>
@@ -246,12 +246,12 @@ export default function AdminDashboard() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="mb-6 md:mb-8 rounded-2xl border border-gray-800 bg-[#0a0a0a] p-5"
+                className="mb-6 md:mb-8 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a] p-5 shadow-sm dark:shadow-none"
             >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h2 className="text-base font-semibold text-white">AI answer quality</h2>
-                        <p className="text-sm text-gray-400">Based on users&apos; likes and dislikes</p>
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-white">AI answer quality</h2>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Based on users&apos; likes and dislikes</p>
                     </div>
                     <Link href="/admin/feedback" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#00a859] hover:underline">
                         Review feedback <ArrowRight className="h-4 w-4" />
@@ -260,7 +260,7 @@ export default function AdminDashboard() {
                 <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
                     <div>
                         <p className="text-xs text-gray-500">Satisfaction</p>
-                        <p className="mt-1 text-2xl font-bold text-white">{quality?.satisfaction != null ? `${quality.satisfaction}%` : '–'}</p>
+                        <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{quality?.satisfaction != null ? `${quality.satisfaction}%` : '–'}</p>
                     </div>
                     <div>
                         <p className="flex items-center gap-1 text-xs text-gray-500"><ThumbsUp className="h-3 w-3" /> Liked</p>
@@ -276,7 +276,7 @@ export default function AdminDashboard() {
                     </div>
                 </div>
                 {quality && quality.total > 0 && (
-                    <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-gray-800">
+                    <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800">
                         <div className="bg-[#00a859]" style={{ width: `${quality.satisfaction ?? 0}%` }} />
                         <div className="bg-red-500/80" style={{ width: `${100 - (quality.satisfaction ?? 0)}%` }} />
                     </div>

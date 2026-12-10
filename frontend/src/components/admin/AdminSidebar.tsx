@@ -16,7 +16,9 @@ import {
     Moon,
     ThumbsUp,
     ClipboardList,
-    CreditCard
+    CreditCard,
+    X,
+    PanelLeftClose
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import BrandLogo from '@/components/ui/BrandLogo';
@@ -72,14 +74,28 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
     return (
         <div className="h-full w-64 flex flex-col bg-white dark:bg-[#0a0a0a] border-r border-gray-200 dark:border-gray-800/80 transition-colors">
             {/* Brand */}
-            <div className="h-16 px-5 flex items-center gap-3 border-b border-gray-200 dark:border-gray-800/80">
-                <BrandLogo variant={resolvedTheme === 'dark' ? 'light' : 'dark'} className="h-10 w-auto" />
-                <div className="leading-tight">
-                    <p className="text-[15px] font-black tracking-tight text-gray-900 dark:text-white">
-                        Judicial<span className="text-[#00a859]">GPT</span>
-                    </p>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-gray-500">Admin console</p>
+            <div className="h-16 px-4 sm:px-5 flex items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-800/80">
+                <div className="flex items-center gap-3 min-w-0">
+                    <BrandLogo variant={resolvedTheme === 'dark' ? 'light' : 'dark'} className="h-10 w-auto shrink-0" />
+                    <div className="leading-tight min-w-0">
+                        <p className="text-[15px] font-black tracking-tight text-gray-900 dark:text-white truncate">
+                            Judicial<span className="text-[#00a859]">GPT</span>
+                        </p>
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-gray-500">Admin console</p>
+                    </div>
                 </div>
+                {onClose && (
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white transition-colors shrink-0"
+                        title="Close sidebar"
+                        aria-label="Close sidebar"
+                    >
+                        <X className="w-5 h-5 lg:hidden" />
+                        <PanelLeftClose className="w-4 h-4 hidden lg:block" />
+                    </button>
+                )}
             </div>
 
             {/* Navigation */}

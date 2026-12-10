@@ -36,13 +36,13 @@ export default function ActivityFeed({ activities, loading }: ActivityFeedProps)
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.2 }}
-            className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6"
+            className="bg-white dark:bg-gray-900/50 backdrop-blur-sm border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm dark:shadow-none"
         >
             <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                    <h2 className="text-lg font-bold text-white">Recent Activity</h2>
+                    <h2 className="text-lg font-bold text-gray-900 dark:text-white">Recent Activity</h2>
                     {!loading && (
-                        <span className="text-sm text-gray-400">
+                        <span className="text-sm text-gray-500 dark:text-gray-400">
                             ({activities.length} items)
                         </span>
                     )}
@@ -56,8 +56,8 @@ export default function ActivityFeed({ activities, loading }: ActivityFeedProps)
                 </div>
             ) : activities.length === 0 ? (
                 <div className="text-center py-12">
-                    <MessageSquare className="h-12 w-12 text-gray-600 mx-auto mb-3" />
-                    <p className="text-gray-400">No recent activity</p>
+                    <MessageSquare className="h-12 w-12 text-gray-400 dark:text-gray-600 mx-auto mb-3" />
+                    <p className="text-gray-600 dark:text-gray-400">No recent activity</p>
                     <p className="text-gray-500 text-sm mt-1">
                         Activity will appear here when users interact
                     </p>
@@ -70,16 +70,16 @@ export default function ActivityFeed({ activities, loading }: ActivityFeedProps)
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            className="flex items-start gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700/50 hover:border-gray-600 transition-all"
+                            className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-gray-300 dark:hover:border-gray-600 transition-all"
                         >
                             <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-[#00a859] to-[#00a859] rounded-full flex items-center justify-center text-white font-semibold text-sm">
                                 {activity.user[0]?.toUpperCase() || 'U'}
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-white font-medium truncate">
+                                <p className="text-gray-900 dark:text-white font-medium truncate">
                                     {activity.title || 'New Conversation'}
                                 </p>
-                                <p className="text-gray-400 text-sm">{activity.user}</p>
+                                <p className="text-gray-500 dark:text-gray-400 text-sm">{activity.user}</p>
                             </div>
                             <div className="flex flex-col items-end gap-1">
                                 <span className="text-gray-500 text-xs">

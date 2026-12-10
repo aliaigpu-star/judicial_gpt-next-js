@@ -86,27 +86,27 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
 
     if (conversations.length === 0) {
         return (
-            <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-12 text-center">
-                <MessageSquare className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-                <p className="text-gray-400 font-medium">No conversations found</p>
+            <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-12 text-center shadow-sm dark:shadow-none">
+                <MessageSquare className="h-12 w-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" />
+                <p className="text-gray-600 dark:text-gray-400 font-medium">No conversations found</p>
                 <p className="text-gray-500 text-sm mt-1">Conversations will appear here as users chat</p>
             </div>
         );
     }
 
     return (
-        <div className="bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden">
+        <div className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm dark:shadow-none">
             <div className="overflow-x-auto">
                 <table className="w-full min-w-[800px]">
                     <thead>
-                        <tr className="border-b border-gray-800 bg-gray-800/30">
-                            <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Conversation</th>
-                            <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">User</th>
-                            <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Messages</th>
-                            <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Status</th>
-                            <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Last Updated</th>
-                            <th className="text-left py-4 px-6 text-gray-400 font-semibold text-sm">Created</th>
-                            <th className="text-center py-4 px-6 text-gray-400 font-semibold text-sm">Actions</th>
+                        <tr className="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/30">
+                            <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Conversation</th>
+                            <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">User</th>
+                            <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Messages</th>
+                            <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Status</th>
+                            <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Last Updated</th>
+                            <th className="text-left py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Created</th>
+                            <th className="text-center py-4 px-6 text-gray-600 dark:text-gray-400 font-semibold text-sm">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -115,8 +115,8 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
                                 key={conversation.id}
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.03 }}
-                                className="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors"
+                                transition={{ delay: Math.min(index * 0.02, 0.3) }}
+                                className="border-b border-gray-100 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors"
                             >
                                 <td className="py-4 px-6">
                                     <div className="flex items-center gap-3">
@@ -124,7 +124,7 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
                                             <MessageSquare className="h-4 w-4 text-[#00a859]" />
                                         </div>
                                         <div className="max-w-xs">
-                                            <p className="text-white font-medium truncate">
+                                            <p className="text-gray-900 dark:text-white font-medium truncate">
                                                 {conversation.title || 'Untitled Conversation'}
                                             </p>
                                             <p className="text-gray-500 text-xs font-mono truncate">
@@ -139,7 +139,7 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
                                             {(conversation.userName || conversation.userEmail || 'U')[0].toUpperCase()}
                                         </div>
                                         <div>
-                                            <p className="text-gray-300 text-sm font-medium">
+                                            <p className="text-gray-800 dark:text-gray-300 text-sm font-medium">
                                                 {conversation.userName || 'Unknown'}
                                             </p>
                                             <p className="text-gray-500 text-xs truncate max-w-[150px]">
@@ -149,35 +149,35 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
                                     </div>
                                 </td>
                                 <td className="py-4 px-6 text-center">
-                                    <span className="inline-flex items-center justify-center gap-1 px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-lg text-sm font-medium">
+                                    <span className="inline-flex items-center justify-center gap-1 px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg text-sm font-medium">
                                         {conversation.messageCount}
                                     </span>
                                 </td>
                                 <td className="py-4 px-6">
                                     <div className="flex items-center justify-center gap-2">
                                         {conversation.isPinned && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-500/10 text-yellow-400 rounded text-xs">
+                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-yellow-500/10 text-amber-600 dark:text-yellow-400 rounded text-xs">
                                                 <Pin className="h-3 w-3" />
                                                 Pinned
                                             </span>
                                         )}
                                         {conversation.isArchived && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-gray-500/10 text-gray-400 rounded text-xs">
+                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-gray-500/10 text-gray-600 dark:text-gray-400 rounded text-xs">
                                                 <Archive className="h-3 w-3" />
                                                 Archived
                                             </span>
                                         )}
                                         {!conversation.isPinned && !conversation.isArchived && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-[#00a859]/10 text-[#00a859] rounded text-xs">
+                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-[#00a859]/10 text-[#008f4c] dark:text-[#00a859] rounded text-xs">
                                                 Active
                                             </span>
                                         )}
                                     </div>
                                 </td>
-                                <td className="py-4 px-6 text-gray-400 text-sm">
+                                <td className="py-4 px-6 text-gray-500 dark:text-gray-400 text-sm">
                                     {formatRelativeTime(conversation.updatedAt)}
                                 </td>
-                                <td className="py-4 px-6 text-gray-400 text-sm">
+                                <td className="py-4 px-6 text-gray-500 dark:text-gray-400 text-sm">
                                     <div className="flex items-center gap-1">
                                         <Calendar className="h-3 w-3" />
                                         {new Date(conversation.createdAt).toLocaleDateString()}
@@ -187,14 +187,14 @@ export default function ConversationTable({ conversations, onView, onDelete, loa
                                     <div className="flex items-center justify-center gap-2">
                                         <button
                                             onClick={() => onView(conversation)}
-                                            className="p-2 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-lg transition-all"
+                                            className="p-2 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-600 dark:text-blue-400 rounded-lg transition-all"
                                             title="View conversation"
                                         >
                                             <Eye className="h-4 w-4" />
                                         </button>
                                         <button
                                             onClick={() => onDelete(conversation.id)}
-                                            className="p-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 rounded-lg transition-all"
+                                            className="p-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-600 dark:text-red-400 rounded-lg transition-all"
                                             title="Delete conversation"
                                         >
                                             <Trash2 className="h-4 w-4" />

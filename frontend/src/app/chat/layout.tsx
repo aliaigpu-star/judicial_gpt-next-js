@@ -63,6 +63,7 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
 
     const [conversations, setConversations] = useState<Conversation[]>([]);
     const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [isMobile, setIsMobile] = useState(false);
     const [sidebarWidth] = useState(230);
     const [isLoading, setIsLoading] = useState(true);
     const [showArchived, setShowArchived] = useState(() => {
@@ -147,12 +148,39 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
         }
     }, [user, showArchived, loadConversations]);
 
+    // Detect mobile viewport: closed by default on mobile, open by default on desktop
+    useEffect(() => {
+        const handleResize = () => {
+            const mobile = window.innerWidth < 768;
+            setIsMobile(mobile);
+        };
+        handleResize();
+        if (window.innerWidth < 768) {
+            setSidebarOpen(false);
+        }
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    // Auto-close mobile drawer on route change
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSidebarOpen(false);
+        }
+    }, [pathname]);
+
     const handleNewChat = useCallback(() => {
         setNewChatTrigger(prev => prev + 1);
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSidebarOpen(false);
+        }
         router.push('/chat');
     }, [router]);
 
     const handleSelectConversation = useCallback((id: string) => {
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setSidebarOpen(false);
+        }
         router.push(`/chat/${id}`);
     }, [router]);
 
@@ -302,11 +330,21 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
 
     return (
         <ChatLayoutContext.Provider value={contextValue}>
-            <div className="flex h-screen bg-white dark:bg-[#212121]">
-                {/* Persistent Sidebar */}
+            <div className="flex h-dvh bg-white dark:bg-[#212121] overflow-hidden">
+                {/* Mobile Sidebar Backdrop */}
+                {isMobile && sidebarOpen && (
+                    <div
+                        className="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-40 md:hidden"
+                        onClick={() => setSidebarOpen(false)}
+                    />
+                )}
+
+                {/* Persistent Sidebar: slide-over drawer on mobile, inline collapsible on desktop */}
                 <div
-                    className="transition-all duration-200 ease-out overflow-hidden h-full flex-shrink-0 bg-[#f9f9f9] dark:bg-[#171717] border-r border-transparent dark:border-[#2f2f2f]"
-                    style={{ width: sidebarOpen ? 230 : 54 }}
+                    className={`fixed inset-y-0 left-0 z-50 md:static md:z-auto transition-all duration-200 ease-out overflow-hidden h-full flex-shrink-0 bg-[#f9f9f9] dark:bg-[#171717] border-r border-transparent dark:border-[#2f2f2f] ${
+                        sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+                    }`}
+                    style={{ width: isMobile ? 260 : (sidebarOpen ? 230 : 54) }}
                 >
                     <ChatSidebar
                         conversations={conversations}

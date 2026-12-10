@@ -67,9 +67,17 @@ export default function ChatHeader({
     const isValidConversation = conversationId && !conversationId.startsWith('temp_') && conversationId !== 'new';
 
     return (
-        <header className="sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white/80 dark:bg-[#212121]/80 backdrop-blur-md">
-            <div className="flex items-center gap-3 flex-1 min-w-0">
-                {/* Sidebar toggle and New Chat removed from header per user request */}
+        <header className="sticky top-0 z-30 flex items-center justify-between h-14 px-3 sm:px-4 bg-white/80 dark:bg-[#212121]/80 backdrop-blur-md">
+            <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                {/* Mobile sidebar toggle (hidden on desktop md+) */}
+                <button
+                    type="button"
+                    onClick={onToggleSidebar}
+                    className="md:hidden p-2 -ml-1 rounded-lg text-[#666666] dark:text-[#b4b4b4] hover:bg-[#ececec] dark:hover:bg-[#2f2f2f] transition-colors shrink-0"
+                    aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+                >
+                    <PanelLeft className="w-5 h-5" />
+                </button>
 
                 {/* Model selector - ChatGPT style */}
                 {isEditingTitle ? (

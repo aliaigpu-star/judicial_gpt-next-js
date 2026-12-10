@@ -250,7 +250,7 @@ export default function LawAgentChat({
                     }}
                     placeholder={`Ask ${title}...`}
                     rows={1}
-                    className="flex-1 bg-transparent resize-none outline-none text-[#0d0d0d] dark:text-[#ececec] text-base max-h-[320px] py-1"
+                    className="flex-1 min-w-0 w-full bg-transparent resize-none outline-none text-[#0d0d0d] dark:text-[#ececec] text-base max-h-[320px] py-1"
                     disabled={isProcessing}
                 />
                 <button

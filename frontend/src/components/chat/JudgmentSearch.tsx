@@ -336,7 +336,7 @@ export default function JudgmentSearch() {
                     placeholder="Search for judgments, case law, or legal topics..."
                     rows={1}
                     disabled={isSearching}
-                    className="flex-1 bg-transparent resize-none outline-none mb-1 max-h-[320px] disabled:opacity-50 text-base leading-6 py-0.5 text-[#0d0d0d] dark:text-[#ececec] placeholder-[#666666] dark:placeholder-[#8e8e8e]"
+                    className="flex-1 min-w-0 w-full bg-transparent resize-none outline-none mb-1 max-h-[320px] disabled:opacity-50 text-base leading-6 py-0.5 text-[#0d0d0d] dark:text-[#ececec] placeholder-[#666666] dark:placeholder-[#8e8e8e]"
                 />
 
                 {/* Send button */}

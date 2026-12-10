@@ -273,21 +273,21 @@ const SectionHeading = ({
     whileInView={{ opacity: 1, y: 0 }}
     viewport={SCROLL_VIEWPORT}
     transition={{ duration: 0.6, ease: 'easeOut' }}
-    className={`mb-16 ${center ? 'text-center' : ''}`}
+    className={`mb-10 sm:mb-14 md:mb-16 ${center ? 'text-center' : ''}`}
   >
-    <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] mb-5 ${light
+    <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] mb-4 sm:mb-5 ${light
       ? 'bg-[#00a859]/15 text-[#00a859] border border-[#00a859]/25'
       : 'bg-[#00a859]/10 text-[#00a859] border border-[#00a859]/25'
       }`}>
       <span className={`w-1.5 h-1.5 rounded-full ${light ? 'bg-[#00a859]' : 'bg-[#00a859]'} animate-pulse`} />
       {label}
     </div>
-    <h2 className={`font-heading text-4xl md:text-5xl lg:text-[3.15rem] font-semibold leading-[1.15] tracking-tight mb-5 ${light ? 'text-white' : 'text-slate-900'
+    <h2 className={`font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.15rem] font-semibold leading-[1.15] tracking-tight mb-4 sm:mb-5 ${light ? 'text-white' : 'text-slate-900'
       }`}>
       {title}
     </h2>
     {subtitle && (
-      <p className={`font-body text-xl md:text-[1.35rem] leading-[1.8] max-w-2xl ${center ? 'mx-auto' : ''} ${light ? 'text-slate-300' : 'text-slate-500'}`}>
+      <p className={`font-body text-base sm:text-xl md:text-[1.35rem] leading-[1.7] sm:leading-[1.8] max-w-2xl ${center ? 'mx-auto' : ''} ${light ? 'text-slate-300' : 'text-slate-500'}`}>
         {subtitle}
       </p>
     )}
@@ -618,10 +618,10 @@ const TiltedHeroSurfaceCard = () => {
   }, [analysisSnippetIndex]);
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto hero-3d-scene select-none py-6 sm:py-10">
+    <div className="relative w-full max-w-2xl mx-auto hero-3d-scene select-none px-2 sm:px-6 pt-4 pb-6 sm:py-10">
       {/* Contact shadow on desk surface */}
       <div
-        className="absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 w-[88%] h-14 bg-[#00a859]/25 rounded-[100%] filter blur-2xl pointer-events-none"
+        className="hidden sm:block absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 w-[88%] h-14 bg-[#00a859]/25 rounded-[100%] filter blur-2xl pointer-events-none"
         style={{ transform: 'rotateX(65deg) scale(1.15)' }}
       />
 
@@ -633,20 +633,20 @@ const TiltedHeroSurfaceCard = () => {
         transition={{ duration: 0.9, ease: 'easeOut' }}
       >
         {/* Main White Tablet Chassis */}
-        <div className="relative rounded-[28px] sm:rounded-[36px] bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(6,57,35,0.22),0_12px_28px_-8px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,1)] p-4 sm:p-7 text-left transition-all h-[360px] sm:h-[400px] flex flex-col justify-between">
+        <div className="relative rounded-[24px] sm:rounded-[36px] bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(6,57,35,0.22),0_12px_28px_-8px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,1)] p-3.5 sm:p-7 text-left transition-all min-h-[320px] sm:h-[400px] flex flex-col justify-between">
           
           {/* Top Window Chrome Bar */}
-          <div className="flex items-center justify-between gap-2 pb-3.5 sm:pb-4 border-b border-slate-100 shrink-0">
+          <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-slate-100 shrink-0">
             {/* JudicialGPT brand on top left */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <BrandLogo variant="dark" className="h-6 w-auto" />
+              <BrandLogo variant="dark" className="h-5 sm:h-6 w-auto" />
               <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
                 Judicial<span className="text-[#0c7a4b]">GPT</span>
               </span>
             </div>
 
             {/* Language Pills */}
-            <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto [scrollbar-width:none]">
+            <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {LEGAL_QA_LANGUAGES.map((l, i) => {
                 const isActive = i === langIndex;
                 return (
@@ -730,7 +730,7 @@ const TiltedHeroSurfaceCard = () => {
         </div>
 
         {/* Floating Emerald Side Tool Dock on the Right */}
-        <div className="absolute -right-3.5 sm:-right-6 top-10 sm:top-14 z-30">
+        <div className="hidden sm:block sm:absolute -right-3.5 sm:-right-6 top-10 sm:top-14 z-30">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -755,69 +755,72 @@ const TiltedHeroSurfaceCard = () => {
           </motion.div>
         </div>
 
-        {/* Floating Card 1: "Case Document" (Bottom Left Stacked) */}
-        <div className="absolute -bottom-6 sm:-bottom-8 -left-3 sm:-left-6 z-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="relative"
-          >
-            {/* Stacked background card layers */}
-            <div className="absolute -inset-1 bg-white/60 rounded-2xl sm:rounded-3xl border border-slate-200/60 transform rotate-[-3deg] -z-10 shadow-sm" />
-            <div className="absolute -inset-0.5 bg-white/80 rounded-2xl sm:rounded-3xl border border-slate-200/70 transform rotate-[-1.5deg] -z-10 shadow-sm" />
+        {/* Floating Cards Container: stacked cleanly on mobile, floating corners on sm+ */}
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 mt-3 sm:mt-0 sm:block">
+          {/* Floating Card 1: "Case Document" (Bottom Left Stacked) */}
+          <div className="sm:absolute sm:-bottom-8 sm:-left-6 z-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="relative"
+            >
+              {/* Stacked background card layers */}
+              <div className="hidden sm:block absolute -inset-1 bg-white/60 rounded-2xl sm:rounded-3xl border border-slate-200/60 transform rotate-[-3deg] -z-10 shadow-sm" />
+              <div className="hidden sm:block absolute -inset-0.5 bg-white/80 rounded-2xl sm:rounded-3xl border border-slate-200/70 transform rotate-[-1.5deg] -z-10 shadow-sm" />
 
-            {/* Foreground Card */}
-            <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/90 shadow-[0_15px_30px_rgba(0,0,0,0.08)] p-3 sm:p-4 w-48 sm:w-56 h-[95px] sm:h-[105px] overflow-hidden flex flex-col justify-between">
-              <div className="flex items-center gap-1.5 text-slate-800 font-bold text-xs sm:text-sm shrink-0">
-                <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0c7a4b] shrink-0" />
-                <span className="truncate">Case Document</span>
+              {/* Foreground Card */}
+              <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/90 shadow-[0_15px_30px_rgba(0,0,0,0.08)] p-3 sm:p-4 w-full sm:w-56 h-[90px] sm:h-[105px] overflow-hidden flex flex-col justify-between">
+                <div className="flex items-center gap-1.5 text-slate-800 font-bold text-xs sm:text-sm shrink-0">
+                  <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0c7a4b] shrink-0" />
+                  <span className="truncate">Case Document</span>
+                </div>
+                
+                {/* Small Proportionate Animated Text - Fixed Height */}
+                <div className="h-[32px] sm:h-[36px] text-[10px] sm:text-[11px] text-slate-600 font-medium leading-snug overflow-hidden line-clamp-2">
+                  <span>{typedDocText}</span>
+                  <span className="w-0.5 h-3 bg-[#0c7a4b] animate-pulse inline-block align-middle ml-0.5" />
+                </div>
+
+                {/* Micro skeleton accent line */}
+                <div className="flex items-center gap-1.5 pt-1 border-t border-slate-100 opacity-60 shrink-0">
+                  <div className="h-1 bg-slate-200 rounded-full w-2/3" />
+                  <div className="h-1 bg-slate-200 rounded-full w-1/3" />
+                </div>
               </div>
-              
+            </motion.div>
+          </div>
+
+          {/* Floating Card 2: "AI Analysis Result" (Bottom Right) */}
+          <div className="sm:absolute sm:-bottom-7 sm:right-6 z-20">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/90 shadow-[0_15px_30px_rgba(0,0,0,0.08)] p-3 sm:p-4 w-full sm:w-64 h-[90px] sm:h-[105px] overflow-hidden flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 text-slate-800 font-bold text-xs sm:text-sm truncate">
+                  <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0c7a4b] shrink-0" />
+                  <span className="truncate">AI Analysis Result</span>
+                </div>
+                <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-[#0c7a4b] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+                </div>
+              </div>
+
+              {/* Mint / Emerald animated progress indicator */}
+              <div className="w-full bg-slate-100 rounded-full h-1.5 sm:h-2 overflow-hidden shrink-0 my-0.5">
+                <div className="h-full bg-gradient-to-r from-[#0c7a4b] to-[#34d399] rounded-full w-[88%] transition-all duration-700" />
+              </div>
+
               {/* Small Proportionate Animated Text - Fixed Height */}
-              <div className="h-[32px] sm:h-[36px] text-[10px] sm:text-[11px] text-slate-600 font-medium leading-snug overflow-hidden line-clamp-2">
-                <span>{typedDocText}</span>
+              <div className="h-[32px] sm:h-[36px] text-[10px] sm:text-[11px] text-slate-700 font-medium leading-snug overflow-hidden line-clamp-2">
+                <span>{typedAnalysisText}</span>
                 <span className="w-0.5 h-3 bg-[#0c7a4b] animate-pulse inline-block align-middle ml-0.5" />
               </div>
-
-              {/* Micro skeleton accent line */}
-              <div className="flex items-center gap-1.5 pt-1 border-t border-slate-100 opacity-60 shrink-0">
-                <div className="h-1 bg-slate-200 rounded-full w-2/3" />
-                <div className="h-1 bg-slate-200 rounded-full w-1/3" />
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Floating Card 2: "AI Analysis Result" (Bottom Right) */}
-        <div className="absolute -bottom-5 sm:-bottom-7 right-3 sm:right-6 z-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/90 shadow-[0_15px_30px_rgba(0,0,0,0.08)] p-3 sm:p-4 w-52 sm:w-64 h-[95px] sm:h-[105px] overflow-hidden flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 text-slate-800 font-bold text-xs sm:text-sm truncate">
-                <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0c7a4b] shrink-0" />
-                <span className="truncate">AI Analysis Result</span>
-              </div>
-              <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-[#0c7a4b] text-white flex items-center justify-center shrink-0 shadow-sm">
-                <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
-              </div>
-            </div>
-
-            {/* Mint / Emerald animated progress indicator */}
-            <div className="w-full bg-slate-100 rounded-full h-1.5 sm:h-2 overflow-hidden shrink-0 my-0.5">
-              <div className="h-full bg-gradient-to-r from-[#0c7a4b] to-[#34d399] rounded-full w-[88%] transition-all duration-700" />
-            </div>
-
-            {/* Small Proportionate Animated Text - Fixed Height */}
-            <div className="h-[32px] sm:h-[36px] text-[10px] sm:text-[11px] text-slate-700 font-medium leading-snug overflow-hidden line-clamp-2">
-              <span>{typedAnalysisText}</span>
-              <span className="w-0.5 h-3 bg-[#0c7a4b] animate-pulse inline-block align-middle ml-0.5" />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </motion.div>
     </div>
@@ -831,7 +834,7 @@ const HeroSection = () => {
   const router = useRouter();
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-16">
+    <section className="relative min-h-[100dvh] lg:min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
       <HeroBackground />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-8 items-center">
@@ -1025,7 +1028,7 @@ const MiniStatsSection = () => {
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {stats.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -1086,9 +1089,8 @@ const FeatureCard = ({ icon: Icon, title, description, delay, gradient, glow }: 
   glow: string;
 }) => (
   <div
-    className="feature-card group relative bg-white rounded-2xl p-7 border border-slate-200 shadow-sm flex-shrink-0"
+    className="feature-card group relative bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm flex-shrink-0 w-[min(74vw,290px)] sm:w-[clamp(260px,28vw,320px)]"
     style={{
-      width: 'clamp(260px, 28vw, 320px)',
       scrollSnapAlign: 'start',
       boxShadow: '0 4px 18px rgba(16, 185, 129, 0.07)',
       transition: 'transform 0.25s ease, box-shadow 0.25s ease',
@@ -1182,7 +1184,7 @@ const FeaturesSection = () => {
   };
 
   const arrowBtnClass =
-    'absolute top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-600 shadow-md shadow-slate-900/8 flex items-center justify-center transition-all duration-300 hover:border-[#00a859]/25 hover:text-[#00a859] hover:shadow-lg hover:shadow-[#00a859]/15 disabled:opacity-35 disabled:pointer-events-none disabled:shadow-none';
+    'absolute top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 text-slate-600 shadow-md shadow-slate-900/8 flex items-center justify-center transition-all duration-300 hover:border-[#00a859]/25 hover:text-[#00a859] hover:shadow-lg hover:shadow-[#00a859]/15 disabled:opacity-35 disabled:pointer-events-none disabled:shadow-none';
 
   return (
     <section id="features" className="py-6 lg:py-8 bg-slate-50/60">
@@ -1200,18 +1202,18 @@ const FeaturesSection = () => {
           aria-label="Previous features"
           onClick={() => scrollByCard(-1)}
           disabled={!canScrollLeft}
-          className={`${arrowBtnClass} -left-1 sm:-left-3 lg:-left-6 xl:-left-8`}
+          className={`${arrowBtnClass} left-1 sm:-left-3 lg:-left-6 xl:-left-8`}
         >
-          <ChevronLeft className="w-5 h-5" strokeWidth={2.25} />
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.25} />
         </button>
         <button
           type="button"
           aria-label="Next features"
           onClick={() => scrollByCard(1)}
           disabled={!canScrollRight}
-          className={`${arrowBtnClass} -right-1 sm:-right-3 lg:-right-6 xl:-right-8`}
+          className={`${arrowBtnClass} right-1 sm:-right-3 lg:-right-6 xl:-right-8`}
         >
-          <ChevronRight className="w-5 h-5" strokeWidth={2.25} />
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.25} />
         </button>
 
         <div
@@ -1220,7 +1222,7 @@ const FeaturesSection = () => {
           onMouseMove={onMouseMove}
           onMouseUp={onMouseUp}
           onMouseLeave={onMouseUp}
-          className="features-scroll flex gap-5 overflow-x-auto select-none rounded-2xl px-12 sm:px-14 lg:px-16"
+          className="features-scroll flex gap-4 sm:gap-5 overflow-x-auto select-none rounded-2xl px-9 sm:px-14 lg:px-16"
           style={{
             cursor: 'grab',
             scrollSnapType: 'x mandatory',
@@ -1391,11 +1393,11 @@ const AIToolsSection = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-[#00a859] animate-pulse" />
             AI Tools
           </div>
-          <h2 className="font-heading text-4xl md:text-5xl lg:text-[3.15rem] font-semibold leading-[1.12] tracking-tight text-slate-900 mb-4">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.15rem] font-semibold leading-[1.12] tracking-tight text-slate-900 mb-4">
             Integrated AI-Powered<br />
             <span className="text-[#00a859]">Legal Solutions</span>
           </h2>
-          <p className="text-lg md:text-xl leading-[1.8] text-slate-500">
+          <p className="text-base sm:text-lg md:text-xl leading-[1.7] sm:leading-[1.8] text-slate-500">
             Experience the power of AI tools designed specifically for legal professionals and individuals seeking legal guidance.
           </p>
         </motion.div>
@@ -1409,13 +1411,13 @@ const AIToolsSection = () => {
             viewport={SCROLL_VIEWPORT}
             transition={{ duration: 0.5 }}
             whileHover={hasMounted ? cardHover(core.glow) : undefined}
-            className="lg:col-span-2 relative rounded-[1.75rem] border border-[#00a859]/15 bg-white p-6 md:p-8 h-full"
+            className="lg:col-span-2 relative rounded-[1.5rem] sm:rounded-[1.75rem] border border-[#00a859]/15 bg-white p-5 sm:p-6 md:p-8 h-full"
             style={{ boxShadow: `0 10px 40px ${core.glowSoft}` }}
           >
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem]" aria-hidden>
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem]" aria-hidden>
               <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-[#00a859]/10 blur-3xl" />
             </div>
-            <div className="relative flex flex-col h-full min-h-[320px]">
+            <div className="relative flex flex-col h-full min-h-[260px] sm:min-h-[320px]">
               {/* Top: copy aligned to top */}
               <div className="flex flex-col gap-6 md:gap-8 items-start">
                 <div>
@@ -1512,7 +1514,7 @@ const AIToolsSection = () => {
               <div className={`pt-4 border-t ${tool.accentBorder}`}>
                 <ul className="space-y-3.5">
                   {tool.features.map((feat, fi) => (
-                    <li key={fi} className="flex items-center gap-3 text-[13px] sm:text-sm text-slate-700 whitespace-nowrap">
+                    <li key={fi} className="flex items-center gap-3 text-[13px] sm:text-sm text-slate-700 sm:whitespace-nowrap">
                       <div className={`w-[18px] h-[18px] rounded-full bg-gradient-to-br ${tool.gradient} flex items-center justify-center flex-shrink-0`}>
                         <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                       </div>
@@ -1567,11 +1569,11 @@ const HowItWorksSection = () => {
           subtitle="Getting legal assistance has never been easier. Follow these simple steps to access world-class legal AI."
         />
 
-        <div className="relative max-w-3xl mx-auto mt-20">
+        <div className="relative max-w-3xl mx-auto mt-10 sm:mt-16 md:mt-20">
           {/* Vertical Line */}
           <div className="absolute left-6 md:left-1/2 top-4 bottom-4 w-0.5 bg-[#00a859]/25 -translate-x-1/2" />
 
-          <div className="space-y-16">
+          <div className="space-y-10 sm:space-y-14 md:space-y-16">
             {steps.map((step, i) => {
               const isEven = i % 2 === 0;
               return (
@@ -1584,7 +1586,7 @@ const HowItWorksSection = () => {
                   className={`relative flex items-center ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} flex-row`}
                 >
                   {/* Content */}
-                  <div className={`w-full md:w-1/2 pl-20 md:pl-0 ${isEven ? 'md:pr-20 md:text-right' : 'md:pl-20 md:text-left'}`}>
+                  <div className={`w-full md:w-1/2 pl-16 sm:pl-20 md:pl-0 ${isEven ? 'md:pr-20 md:text-right' : 'md:pl-20 md:text-left'}`}>
                     <h3 className="text-xl font-bold text-slate-900 mb-3">{step.title}</h3>
                     <p className="text-slate-500 leading-relaxed text-sm md:text-base">{step.description}</p>
                   </div>
@@ -1770,13 +1772,13 @@ const TestimonialsSection = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#00a859]" />
             Peer-Validated Intelligence
           </div>
-          <h2 className="font-heading text-4xl sm:text-5xl md:text-[3.35rem] font-semibold text-slate-900 leading-[1.15] tracking-tight mb-5">
+          <h2 className="font-heading text-3xl sm:text-5xl md:text-[3.35rem] font-semibold text-slate-900 leading-[1.15] tracking-tight mb-4 sm:mb-5">
             Trusted by the{' '}
             <span className="italic font-medium bg-gradient-to-r from-[#00a859] via-[#00a859] to-[#00a859] bg-clip-text text-transparent">
               Highest Offices
             </span>
           </h2>
-          <p className="font-body text-xl md:text-[1.35rem] text-slate-500 leading-[1.8] max-w-2xl mx-auto">
+          <p className="font-body text-base sm:text-xl md:text-[1.35rem] text-slate-500 leading-[1.7] sm:leading-[1.8] max-w-2xl mx-auto">
             Revolutionizing Pakistani legal research through the intersection of judicial wisdom and generative AI.
           </p>
         </motion.div>
@@ -1795,7 +1797,7 @@ const TestimonialsSection = () => {
                 boxShadow: '0 16px 36px rgba(16, 185, 129, 0.20), 0 6px 16px rgba(16, 185, 129, 0.10)',
                 transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
               }}
-              className="group relative flex flex-col rounded-[1.25rem] border border-slate-100 hover:border-[#00a859]/25 bg-white p-8 md:p-10 gap-6 h-full overflow-hidden"
+              className="group relative flex flex-col rounded-[1.25rem] border border-slate-100 hover:border-[#00a859]/25 bg-white p-6 sm:p-8 md:p-10 gap-5 sm:gap-6 h-full overflow-hidden"
               style={{
                 boxShadow: '0 4px 18px rgba(16, 185, 129, 0.07)',
                 transition: 'box-shadow 0.38s ease, transform 0.38s ease',
@@ -1896,23 +1898,23 @@ const AnimatedMissionChatWidget = () => {
   }, [convoIndex]);
 
   return (
-    <div className="relative w-full max-w-2xl xl:max-w-3xl mx-auto bg-slate-900 backdrop-blur-xl border border-slate-800 rounded-[2rem] p-8 md:p-10 shadow-2xl shadow-[#00a859]/15 text-left">
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff1a_1px,transparent_1px)] [background-size:24px_24px] rounded-[2rem] opacity-20" />
+    <div className="relative w-full max-w-2xl xl:max-w-3xl mx-auto bg-slate-900 backdrop-blur-xl border border-slate-800 rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 md:p-10 shadow-2xl shadow-[#00a859]/15 text-left">
+      <div className="absolute inset-0 bg-[radial-gradient(#ffffff1a_1px,transparent_1px)] [background-size:24px_24px] rounded-2xl sm:rounded-[2rem] opacity-20" />
 
-      <div className="relative z-10 flex flex-col gap-8 min-h-[440px] overflow-hidden">
+      <div className="relative z-10 flex flex-col gap-5 sm:gap-8 min-h-[290px] sm:min-h-[380px] md:min-h-[440px] overflow-hidden">
         {/* Search Input */}
-        <div className="relative flex items-center bg-white rounded-2xl shadow-lg border border-slate-100 p-5 md:p-6 shrink-0">
-          <Search className="w-7 h-7 text-slate-400 mr-4 shrink-0" />
+        <div className="relative flex items-center bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-100 p-3.5 sm:p-5 md:p-6 shrink-0">
+          <Search className="w-5 h-5 sm:w-7 sm:h-7 text-slate-400 mr-2.5 sm:mr-4 shrink-0" />
 
-          <div className="flex-1 text-slate-800 font-medium text-lg md:text-xl min-h-[2rem] flex items-center">
+          <div className="flex-1 text-slate-800 font-medium text-sm sm:text-lg md:text-xl min-h-[1.75rem] sm:min-h-[2rem] flex items-center min-w-0">
             <span className="whitespace-pre-wrap leading-snug">
               {typedText}
-              {!showResponse && <span className="w-0.5 h-6 bg-[#00a859] animate-pulse ml-0.5 inline-block align-middle" />}
+              {!showResponse && <span className="w-0.5 h-5 sm:h-6 bg-[#00a859] animate-pulse ml-0.5 inline-block align-middle" />}
             </span>
           </div>
 
-          <div className={`shrink-0 ml-5 w-12 h-12 rounded-full flex items-center justify-center transition-colors ${buttonClicked ? 'bg-slate-100' : 'bg-transparent'}`}>
-            <ArrowRight className="w-7 h-7 text-slate-400" />
+          <div className={`shrink-0 ml-2 sm:ml-5 w-9 h-9 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-colors ${buttonClicked ? 'bg-slate-100' : 'bg-transparent'}`}>
+            <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7 text-slate-400" />
           </div>
 
           <AnimatePresence>
@@ -1943,11 +1945,11 @@ const AnimatedMissionChatWidget = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="flex flex-col gap-5"
               >
-                <div className="flex items-start gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00a859] to-[#00a859] flex items-center justify-center shrink-0 shadow-lg shadow-[#00a859]/30">
-                    <BrandLogo variant="light" className="h-6 w-auto" />
+                <div className="flex items-start gap-3 sm:gap-5">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#00a859] to-[#00a859] flex items-center justify-center shrink-0 shadow-lg shadow-[#00a859]/30">
+                    <BrandLogo variant="light" className="h-4 sm:h-6 w-auto" />
                   </div>
-                  <div className="bg-white/10 backdrop-blur-md border border-white/10 text-white text-lg md:text-xl leading-relaxed p-6 md:p-8 rounded-2xl rounded-tl-sm shadow-inner min-h-[6rem]">
+                  <div className="bg-white/10 backdrop-blur-md border border-white/10 text-white text-sm sm:text-lg md:text-xl leading-relaxed p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl rounded-tl-sm shadow-inner min-h-[4.5rem] sm:min-h-[6rem]">
                     {responseStream}
                     {responseStream.length < conversations[convoIndex].response.length && (
                       <span className="w-2 h-5 bg-[#00a859] animate-pulse ml-1 inline-block align-middle" />
@@ -1969,7 +1971,7 @@ const AnimatedMissionChatWidget = () => {
 const AboutSection = () => (
   <section id="about" className="py-6 lg:py-8 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Left */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -1981,17 +1983,17 @@ const AboutSection = () => (
             <span className="w-1.5 h-1.5 rounded-full bg-[#00a859]" />
             Our Mission
           </div>
-          <h2 className="font-heading text-4xl md:text-5xl lg:text-[3.15rem] font-semibold text-slate-900 leading-[1.12] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.15rem] font-semibold text-slate-900 leading-[1.12] mb-5 sm:mb-6">
             Making Legal Help<br />
             <span className="text-[#00a859]">Accessible to All</span>
           </h2>
-          <p className="text-slate-500 text-lg leading-relaxed mb-4">
+          <p className="text-slate-500 text-base sm:text-lg leading-relaxed mb-4">
             We believe that everyone deserves access to quality legal assistance. Our mission is to democratize legal knowledge by leveraging cutting-edge AI technology to make legal research, consultation, and document analysis accessible and affordable for everyone.
           </p>
-          <p className="text-slate-500 text-lg leading-relaxed mb-8">
+          <p className="text-slate-500 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
             Built by a team of legal experts, AI researchers, and software engineers, JudicialGPT combines the best of human expertise with artificial intelligence to deliver accurate, reliable, and instant legal support.
           </p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
             {[
               { icon: Shield, label: 'Privacy First' },
               { icon: Clock, label: '24/7 Available' },
@@ -2622,12 +2624,12 @@ const TeamSection = () => {
             </div>
 
             {/* Eyebrow with gold bars and dots */}
-            <div className="flex items-center justify-center gap-2 sm:gap-2.5 text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#054332] mb-2">
-              <span className="w-6 sm:w-10 h-[1.5px] bg-[#b89548]" />
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 text-[9px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#054332] mb-2">
+              <span className="w-4 sm:w-10 h-[1.5px] bg-[#b89548]" />
               <span className="w-1.5 h-1.5 rounded-full bg-[#b89548]" />
               <span>THE PEOPLE BEHIND JUDICIALGPT</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#b89548]" />
-              <span className="w-6 sm:w-10 h-[1.5px] bg-[#b89548]" />
+              <span className="w-4 sm:w-10 h-[1.5px] bg-[#b89548]" />
             </div>
 
             {/* Main title */}
@@ -2711,7 +2713,7 @@ const TeamSection = () => {
                 <motion.div
                   key={member.id}
                   whileHover={{ y: -3 }}
-                  className="group relative rounded-[20px] bg-white border border-slate-100/90 p-4 sm:p-4.5 flex flex-col items-center text-center transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-lg overflow-hidden min-h-[235px] max-h-[245px] justify-between cursor-pointer"
+                  className="group relative rounded-[20px] bg-white border border-slate-100/90 p-4 sm:p-4.5 flex flex-col items-center text-center transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-lg overflow-hidden min-h-[235px] sm:max-h-[245px] justify-between cursor-pointer"
                   onClick={() => toggleExpand(member.id)}
                 >
                   {/* ── DEFAULT STATE (Exact Match to Reference Picture) ── */}

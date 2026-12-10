@@ -180,7 +180,7 @@ export function SiteFooter() {
       </svg>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <div className="pb-8 grid grid-cols-2 md:grid-cols-6 gap-x-8 gap-y-8">
+          <div className="pb-8 grid grid-cols-2 md:grid-cols-6 gap-x-6 sm:gap-x-8 gap-y-8">
             <div className="col-span-2 pr-4">
               <Link href="/" className="flex items-center gap-2.5 mb-3 w-fit">
                 <BrandLogo variant="dark" className="h-9 w-auto" />

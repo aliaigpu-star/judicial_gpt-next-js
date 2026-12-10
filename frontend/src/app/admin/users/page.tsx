@@ -13,7 +13,9 @@ import {
     Trash2,
     CheckCircle,
     FileText,
-    FileJson
+    FileJson,
+    ChevronLeft,
+    ChevronRight
 } from 'lucide-react';
 import UserTable from '@/components/admin/UserTable';
 import UserModal from '@/components/admin/UserModal';
@@ -37,6 +39,8 @@ export default function UsersPage() {
     const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
     const [bulkAction, setBulkAction] = useState<'delete' | 'status' | null>(null);
     const [bulkStatus, setBulkStatus] = useState<string>('active');
+    const USERS_PER_PAGE = 25;
+    const [currentPage, setCurrentPage] = useState(1);
 
     const loadUsers = useCallback(async () => {
         try {
@@ -80,7 +84,12 @@ export default function UsersPage() {
         }
 
         setFilteredUsers(filtered);
+        setCurrentPage(1);
     }, [users, searchQuery, roleFilter, statusFilter]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredUsers.length / USERS_PER_PAGE));
+    const safePage = Math.min(currentPage, totalPages);
+    const paginatedUsers = filteredUsers.slice((safePage - 1) * USERS_PER_PAGE, safePage * USERS_PER_PAGE);
 
     const handleRefresh = () => {
         setRefreshing(true);
@@ -238,7 +247,7 @@ export default function UsersPage() {
                     <motion.h1
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-2xl font-bold text-white"
+                        className="text-2xl font-bold text-gray-900 dark:text-white"
                     >
                         User Management
                     </motion.h1>
@@ -246,7 +255,7 @@ export default function UsersPage() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-gray-400 mt-1"
+                        className="text-gray-500 dark:text-gray-400 mt-1"
                     >
                         Manage all registered users
                     </motion.p>
@@ -257,10 +266,10 @@ export default function UsersPage() {
                     className="flex items-center gap-2 flex-wrap"
                 >
                     {/* Export buttons */}
-                    <div className="flex items-center gap-2 border-r border-gray-700 pr-2">
+                    <div className="flex items-center gap-2 border-r border-gray-200 dark:border-gray-700 pr-2">
                         <button
                             onClick={handleExportCSV}
-                            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-all text-sm"
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-all text-sm"
                             title="Export as CSV"
                         >
                             <FileText className="h-4 w-4" />
@@ -268,7 +277,7 @@ export default function UsersPage() {
                         </button>
                         <button
                             onClick={handleExportJSON}
-                            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-lg transition-all text-sm"
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-all text-sm"
                             title="Export as JSON"
                         >
                             <FileJson className="h-4 w-4" />
@@ -279,7 +288,7 @@ export default function UsersPage() {
                     <button
                         onClick={handleRefresh}
                         disabled={refreshing}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 rounded-xl transition-all disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl transition-all disabled:opacity-50"
                     >
                         <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
                         <span className="hidden sm:inline">Refresh</span>
@@ -313,7 +322,7 @@ export default function UsersPage() {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-gray-900/50 border border-gray-800 rounded-2xl p-4 mb-6"
+                className="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 mb-6 shadow-sm dark:shadow-none"
             >
                 <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                     {/* Search */}
@@ -325,7 +334,7 @@ export default function UsersPage() {
                                 placeholder="Search users by name or email..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-11 pr-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 transition-all"
+                                className="w-full pl-11 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 transition-all"
                             />
                         </div>
                     </div>
@@ -336,7 +345,7 @@ export default function UsersPage() {
                         <select
                             value={roleFilter}
                             onChange={(e) => setRoleFilter(e.target.value)}
-                            className="px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
+                            className="flex-1 sm:flex-none px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
                         >
                             <option value="all">All Roles</option>
                             <option value="admin">Admin</option>
@@ -349,7 +358,7 @@ export default function UsersPage() {
                     <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
+                        className="px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-[#00a859]/50 focus:border-[#00a859]/50 cursor-pointer"
                     >
                         <option value="all">All Status</option>
                         <option value="active">Active</option>
@@ -363,7 +372,7 @@ export default function UsersPage() {
                     {hasFilters && (
                         <button
                             onClick={clearFilters}
-                            className="px-4 py-2.5 text-gray-400 hover:text-gray-300 transition-all"
+                            className="px-4 py-2.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300 transition-all"
                         >
                             Clear filters
                         </button>
@@ -373,9 +382,9 @@ export default function UsersPage() {
                 {/* Results count */}
                 <div className="mt-4 flex items-center gap-2 text-sm">
                     <Users className="w-4 h-4 text-gray-500" />
-                    <span className="text-gray-400">
-                        Showing <span className="text-white font-medium">{filteredUsers.length}</span> of{' '}
-                        <span className="text-white font-medium">{users.length}</span> users
+                    <span className="text-gray-600 dark:text-gray-400">
+                        Showing <span className="text-gray-900 dark:text-white font-medium">{filteredUsers.length}</span> of{' '}
+                        <span className="text-gray-900 dark:text-white font-medium">{users.length}</span> users
                     </span>
                 </div>
             </motion.div>
@@ -502,7 +511,7 @@ export default function UsersPage() {
 
             {/* Users Table */}
             <UserTable
-                users={filteredUsers}
+                users={paginatedUsers}
                 onEdit={handleEdit}
                 onDelete={handleDelete}
                 loading={loading}
@@ -510,6 +519,67 @@ export default function UsersPage() {
                 onSelectUser={handleSelectUser}
                 onSelectAll={handleSelectAll}
             />
+
+            {/* Pagination */}
+            {!loading && filteredUsers.length > 0 && (
+                <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Showing <span className="font-medium text-gray-900 dark:text-white">{(safePage - 1) * USERS_PER_PAGE + 1}</span>–
+                        <span className="font-medium text-gray-900 dark:text-white">{Math.min(safePage * USERS_PER_PAGE, filteredUsers.length)}</span> of{' '}
+                        <span className="font-medium text-gray-900 dark:text-white">{filteredUsers.length}</span> users
+                    </p>
+                    <div className="flex items-center gap-1 flex-wrap justify-center">
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                            disabled={safePage <= 1}
+                            className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                            aria-label="Previous page"
+                        >
+                            <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        {(() => {
+                            const pages: (number | 'ellipsis')[] = [];
+                            if (totalPages <= 7) {
+                                for (let i = 1; i <= totalPages; i++) pages.push(i);
+                            } else {
+                                pages.push(1);
+                                if (safePage > 3) pages.push('ellipsis');
+                                for (let i = Math.max(2, safePage - 1); i <= Math.min(totalPages - 1, safePage + 1); i++) pages.push(i);
+                                if (safePage < totalPages - 2) pages.push('ellipsis');
+                                pages.push(totalPages);
+                            }
+                            return pages.map((p, idx) =>
+                                p === 'ellipsis' ? (
+                                    <span key={`e-${idx}`} className="px-2 text-xs text-gray-400">…</span>
+                                ) : (
+                                    <button
+                                        key={p}
+                                        type="button"
+                                        onClick={() => setCurrentPage(p)}
+                                        className={`min-w-[32px] h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${
+                                            p === safePage
+                                                ? 'bg-[#00a859] text-white shadow-sm'
+                                                : 'border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                                        }`}
+                                    >
+                                        {p}
+                                    </button>
+                                )
+                            );
+                        })()}
+                        <button
+                            type="button"
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                            disabled={safePage >= totalPages}
+                            className="p-1.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                            aria-label="Next page"
+                        >
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
+            )}
 
             {/* User Modal */}
             <AnimatePresence>

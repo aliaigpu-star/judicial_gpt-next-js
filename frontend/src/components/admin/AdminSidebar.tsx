@@ -70,12 +70,12 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
     const isActive = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
 
     return (
-        <div className="h-full w-64 flex flex-col bg-[#0a0a0a] border-r border-gray-800/80">
+        <div className="h-full w-64 flex flex-col bg-white dark:bg-[#0a0a0a] border-r border-gray-200 dark:border-gray-800/80 transition-colors">
             {/* Brand */}
-            <div className="h-16 px-5 flex items-center gap-3 border-b border-gray-800/80">
-                <BrandLogo variant="light" className="h-10 w-auto" />
+            <div className="h-16 px-5 flex items-center gap-3 border-b border-gray-200 dark:border-gray-800/80">
+                <BrandLogo variant={resolvedTheme === 'dark' ? 'light' : 'dark'} className="h-10 w-auto" />
                 <div className="leading-tight">
-                    <p className="text-[15px] font-black tracking-tight text-white">
+                    <p className="text-[15px] font-black tracking-tight text-gray-900 dark:text-white">
                         Judicial<span className="text-[#00a859]">GPT</span>
                     </p>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-gray-500">Admin console</p>
@@ -94,8 +94,8 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
                                     <Link key={item.href} href={item.href} onClick={onClose}>
                                         <div
                                             className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${active
-                                                ? 'bg-[#00a859]/10 text-white font-medium'
-                                                : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'
+                                                ? 'bg-[#00a859]/10 text-gray-900 dark:text-white font-medium'
+                                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-gray-200'
                                                 }`}
                                         >
                                             {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#00a859]" />}
@@ -111,23 +111,23 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
             </nav>
 
             {/* Footer */}
-            <div className="p-3 border-t border-gray-800/80 space-y-1">
+            <div className="p-3 border-t border-gray-200 dark:border-gray-800/80 space-y-1">
                 <Link href="/chat" onClick={onClose}>
-                    <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:bg-white/5 hover:text-gray-200 transition-colors">
+                    <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-gray-200 transition-colors">
                         <ArrowLeft className="w-[18px] h-[18px]" />
                         Back to app
                     </div>
                 </Link>
                 <button
                     onClick={toggleTheme}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:bg-white/5 hover:text-gray-200 transition-colors"
+                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
                     title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
                 >
                     {resolvedTheme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
                     {resolvedTheme === 'dark' ? 'Light mode' : 'Dark mode'}
                 </button>
 
-                <div className="mt-2 flex items-center gap-3 rounded-xl bg-white/[0.03] border border-gray-800/80 px-3 py-2.5">
+                <div className="mt-2 flex items-center gap-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800/80 px-3 py-2.5">
                     {user?.avatarUrl ? (
                         <img src={user.avatarUrl} alt="" className="w-9 h-9 rounded-full object-cover" />
                     ) : (
@@ -136,12 +136,12 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
                         </div>
                     )}
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">{user?.name || 'Admin'}</p>
+                        <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{user?.name || 'Admin'}</p>
                         <p className="text-xs text-gray-500 truncate">{user?.email}</p>
                     </div>
                     <button
                         onClick={onLogout}
-                        className="p-2 rounded-lg text-gray-400 hover:bg-red-500/10 hover:text-red-400 transition-colors"
+                        className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-400 transition-colors"
                         title="Sign out"
                     >
                         <LogOut className="w-4 h-4" />

@@ -618,7 +618,7 @@ const TiltedHeroSurfaceCard = () => {
   }, [analysisSnippetIndex]);
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto hero-3d-scene select-none px-2 sm:px-6 pt-4 pb-6 sm:py-10">
+    <div className="relative w-full min-w-0 max-w-2xl mx-auto hero-3d-scene select-none px-0 sm:px-6 pt-4 pb-6 sm:py-10">
       {/* Contact shadow on desk surface */}
       <div
         className="hidden sm:block absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 w-[88%] h-14 bg-[#00a859]/25 rounded-[100%] filter blur-2xl pointer-events-none"
@@ -627,13 +627,13 @@ const TiltedHeroSurfaceCard = () => {
 
       {/* 3D Tilted Board */}
       <motion.div
-        className="relative hero-tilted-stage cursor-default"
-        initial={{ opacity: 0, y: 30, rotateY: -16, rotateX: 12 }}
-        animate={{ opacity: 1, y: 0, rotateY: -13, rotateX: 8 }}
+        className="relative w-full min-w-0 hero-tilted-stage cursor-default"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut' }}
       >
         {/* Main White Tablet Chassis */}
-        <div className="relative rounded-[24px] sm:rounded-[36px] bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(6,57,35,0.22),0_12px_28px_-8px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,1)] p-3.5 sm:p-7 text-left transition-all min-h-[320px] sm:h-[400px] flex flex-col justify-between">
+        <div className="relative w-full min-w-0 rounded-[24px] sm:rounded-[36px] bg-white/95 backdrop-blur-2xl border border-white/90 shadow-[0_25px_60px_-15px_rgba(6,57,35,0.22),0_12px_28px_-8px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(255,255,255,1)] p-3.5 sm:p-7 text-left transition-all min-h-[320px] sm:h-[400px] flex flex-col justify-between">
           
           {/* Top Window Chrome Bar */}
           <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-slate-100 shrink-0">
@@ -671,9 +671,9 @@ const TiltedHeroSurfaceCard = () => {
           </div>
 
           {/* Search / Query Pill - Fixed Height */}
-          <div className="my-3 sm:my-3.5 shrink-0">
+          <div className="my-3 sm:my-3.5 shrink-0 w-full min-w-0">
             <div
-              className="relative flex items-center bg-white rounded-full border border-slate-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.04)] px-3.5 sm:px-4 h-10 sm:h-11 gap-2 sm:gap-3 overflow-hidden"
+              className="relative w-full min-w-0 flex items-center bg-white rounded-full border border-slate-200/90 shadow-[0_2px_12px_rgba(0,0,0,0.04)] px-3.5 sm:px-4 h-10 sm:h-11 gap-2 sm:gap-3 overflow-hidden"
               dir={isRtl ? 'rtl' : 'ltr'}
             >
               {/* Circular Action Button on the edge */}
@@ -683,7 +683,7 @@ const TiltedHeroSurfaceCard = () => {
 
               {/* Typed Question Query - Strictly single-line truncated */}
               <div
-                className={`flex-1 text-slate-800 font-medium truncate whitespace-nowrap overflow-hidden ${
+                className={`flex-1 min-w-0 text-slate-800 font-medium truncate whitespace-nowrap overflow-hidden ${
                   isNastaliq ? 'nastaliq-question text-right text-xs sm:text-sm' : 'text-xs sm:text-sm'
                 }`}
                 style={{
@@ -704,8 +704,8 @@ const TiltedHeroSurfaceCard = () => {
           </div>
 
           {/* Main Legal Answer Box - Fixed Height & Non-Expanding */}
-          <div className="relative rounded-2xl bg-white/70 border border-slate-100 p-3.5 sm:p-4 shadow-inner h-[175px] sm:h-[195px] overflow-hidden flex-1">
-            <div className="flex items-start gap-3 sm:gap-3.5 h-full overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
+          <div className="relative w-full min-w-0 rounded-2xl bg-white/70 border border-slate-100 p-3.5 sm:p-4 shadow-inner h-[175px] sm:h-[195px] overflow-hidden flex-1">
+            <div className="flex items-start gap-3 sm:gap-3.5 h-full min-w-0 overflow-hidden" dir={isRtl ? 'rtl' : 'ltr'}>
               {/* Green Scale of Justice Floating Icon Badge */}
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[#0c7a4b] text-white flex items-center justify-center shadow-md shadow-emerald-900/15 shrink-0 mt-0.5">
                 <BrandLogo variant="light" className="h-4 sm:h-5 w-auto" />
@@ -713,7 +713,7 @@ const TiltedHeroSurfaceCard = () => {
 
               {/* Answer Content - Fixed bounding container */}
               <div
-                className={`flex-1 text-slate-700 h-full overflow-hidden ${
+                className={`flex-1 min-w-0 text-slate-700 h-full overflow-hidden ${
                   isNastaliq ? 'nastaliq-text' : 'text-xs sm:text-sm leading-relaxed'
                 }`}
                 style={!isNastaliq && isRtl ? { direction: 'rtl', textAlign: 'right', lineHeight: '1.7' } : {}}
@@ -837,15 +837,15 @@ const HeroSection = () => {
     <section className="relative min-h-[100dvh] lg:min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16">
       <HeroBackground />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-8 items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
         {/* Left Column: Content (Centered) */}
-        <div className="flex flex-col items-center text-center max-w-xl mx-auto">
+        <div className="flex flex-col items-center text-center max-w-xl w-full min-w-0 mx-auto">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0c7a4b]/20 bg-white/85 backdrop-blur-md mb-5 shadow-sm text-xs font-semibold text-[#0c7a4b] mx-auto"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0c7a4b]/20 bg-white/85 backdrop-blur-md mb-5 shadow-sm text-[11px] sm:text-xs font-semibold text-[#0c7a4b] mx-auto max-w-full"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#0c7a4b]" />
             <span>AI-Powered Judicial Intelligence Platform</span>
@@ -901,7 +901,7 @@ const HeroSection = () => {
         </div>
 
         {/* Right Column: 3D Tilted Card on Surface */}
-        <div className="w-full relative z-10 mt-6 lg:mt-0">
+        <div className="w-full min-w-0 relative z-10 mt-6 lg:mt-0">
           <TiltedHeroSurfaceCard />
         </div>
       </div>

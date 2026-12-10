@@ -366,7 +366,7 @@ export default function LogsPage() {
             >
                 <div className="flex flex-wrap items-center gap-4">
                     {/* Search */}
-                    <div className="flex-1 min-w-[280px]">
+                    <div className="flex-1 w-full sm:min-w-[280px]">
                         <div className="relative">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                             <input

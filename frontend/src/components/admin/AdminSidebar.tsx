@@ -70,7 +70,7 @@ export default function AdminSidebar({ user, onLogout, onClose }: AdminSidebarPr
     const isActive = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href));
 
     return (
-        <div className="h-screen w-64 fixed left-0 top-0 flex flex-col bg-[#0a0a0a] border-r border-gray-800/80">
+        <div className="h-full w-64 flex flex-col bg-[#0a0a0a] border-r border-gray-800/80">
             {/* Brand */}
             <div className="h-16 px-5 flex items-center gap-3 border-b border-gray-800/80">
                 <BrandLogo variant="light" className="h-10 w-auto" />

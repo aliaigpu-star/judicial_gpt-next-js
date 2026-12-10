@@ -105,7 +105,7 @@ export default function AdminLayout({
     }
 
     return (
-        <div className="h-screen bg-[#000000] flex overflow-hidden">
+        <div className="h-dvh bg-[#000000] flex overflow-hidden">
             {/* Mobile Sidebar Overlay */}
             {sidebarOpen && (
                 <div
@@ -115,14 +115,14 @@ export default function AdminLayout({
             )}
 
             {/* Sidebar */}
-            <div className={`fixed lg:static inset-y-0 left-0 z-50 transition-transform duration-300 ${
+            <div className={`fixed lg:static inset-y-0 left-0 z-50 w-64 shrink-0 transition-transform duration-300 ${
                 sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
             }`}>
                 <AdminSidebar user={user} onLogout={handleLogout} onClose={() => setSidebarOpen(false)} />
             </div>
 
             {/* Main Content */}
-            <main className="flex-1 overflow-y-auto overflow-x-hidden lg:ml-64">
+            <main className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden">
                 {/* Mobile Header */}
                 <div className="lg:hidden sticky top-0 z-30 bg-[#0a0a0a] border-b border-gray-800 p-4 flex items-center justify-between">
                     <button

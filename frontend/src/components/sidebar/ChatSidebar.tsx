@@ -30,7 +30,8 @@ import {
     Users,
     Globe,
     Library,
-    ScanSearch
+    ScanSearch,
+    Mic
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
@@ -101,6 +102,7 @@ export default function ChatSidebar({
     const isFamilyLawActive = pathname === '/chat/family-law';
     const isLawAgentsActive = isCivilLawActive || isCriminalLawActive || isFamilyLawActive;
     const isForensicActive = pathname === '/chat/forensic-agent';
+    const isAudioForensicActive = pathname === '/chat/audio-forensic-agent';
 
     const [searchQuery, setSearchQuery] = useState('');
     const [showSearchInput, setShowSearchInput] = useState(false);
@@ -550,6 +552,18 @@ export default function ChatSidebar({
                         <ScanSearch className={`w-5 h-5 ${isForensicActive ? 'text-[#f97316]' : 'text-[#444444] dark:text-[#b4b4b4]'}`} />
                     </button>
 
+                    {/* Audio Forensic Agent Button - Collapsed */}
+                    <button
+                        onClick={() => router.push('/chat/audio-forensic-agent')}
+                        className={`w-10 h-10 flex items-center justify-center rounded-xl transition-colors ${isAudioForensicActive
+                            ? 'bg-[#8b5cf6]/15 dark:bg-[#8b5cf6]/10'
+                            : 'hover:bg-[#ececec] dark:hover:bg-[#2f2f2f]'
+                            }`}
+                        title="Audio Forensic Agent"
+                    >
+                        <Mic className={`w-5 h-5 ${isAudioForensicActive ? 'text-[#8b5cf6]' : 'text-[#444444] dark:text-[#b4b4b4]'}`} />
+                    </button>
+
                     {/* Search Button */}
                     <button
                         onClick={() => {
@@ -921,6 +935,18 @@ export default function ChatSidebar({
                 >
                     <ScanSearch className={`w-4 h-4 ${isForensicActive ? 'text-[#f97316]' : ''}`} />
                     Forensic Agent
+                </button>
+
+                {/* Audio Forensic Agent Button - Expanded */}
+                <button
+                    onClick={() => router.push('/chat/audio-forensic-agent')}
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-all duration-200 ${isAudioForensicActive
+                        ? 'bg-[#8b5cf6]/10 dark:bg-[#8b5cf6]/10 text-[#8b5cf6]'
+                        : 'text-[#0d0d0d] dark:text-[#ececec] hover:bg-[#ececec] dark:hover:bg-[#2f2f2f]'
+                        }`}
+                >
+                    <Mic className={`w-4 h-4 ${isAudioForensicActive ? 'text-[#8b5cf6]' : ''}`} />
+                    Audio Forensic
                 </button>
 
                 {/* Search Button */}

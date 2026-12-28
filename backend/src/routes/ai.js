@@ -731,4 +731,42 @@ router.post('/agent/forensic-detect/v1/detect', authenticate, forensicUpload.sin
     }
 }));
 
+/**
+ * POST /api/ai/agent/audio-forensic/v1/analyze
+ * Proxy audio upload to the Audio Forensic Agent
+ */
+const audioForensicUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 50 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        const allowed = ['.wav', '.mp3', '.ogg', '.flac', '.m4a', '.aac', '.webm'];
+        const ext = '.' + (file.originalname || '').split('.').pop().toLowerCase();
+        if (allowed.includes(ext)) cb(null, true);
+        else cb(new ApiError(400, `Unsupported audio format. Allowed: ${allowed.join(', ')}`, 'INVALID_FILE_TYPE'));
+    }
+});
+
+router.post('/agent/audio-forensic/v1/analyze', authenticate, audioForensicUpload.single('file'), asyncHandler(async (req, res) => {
+    if (!req.file) throw new ApiError(400, 'No audio file uploaded', 'MISSING_FILE');
+
+    const agentUrl = config.AUDIO_FORENSIC_AGENT_URL.replace(/\/$/, '');
+    const form = new FormData();
+    form.append('file', req.file.buffer, {
+        filename: req.file.originalname,
+        contentType: req.file.mimetype
+    });
+
+    try {
+        const response = await axios.post(`${agentUrl}/v1/analyze`, form, {
+            headers: { ...form.getHeaders(), 'ngrok-skip-browser-warning': 'true' },
+            responseType: 'json',
+            timeout: 120000
+        });
+        res.json(response.data);
+    } catch (error) {
+        console.error('Audio forensic agent error:', error.message);
+        throw new ApiError(502, 'Audio forensic agent unavailable', 'AGENT_ERROR');
+    }
+}));
+
 module.exports = router;
